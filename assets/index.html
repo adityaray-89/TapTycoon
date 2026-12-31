@@ -25,13 +25,26 @@ header{background:none;border:0;margin:8px 8px 0;padding:8px 8px 0;backdrop-filt
 #nav{margin:0 24px 16px}#nav #bar{filter:drop-shadow(0 4px 12px #0B102126);fill:#fff;stroke:none;overflow:visible}
 main.tap{display:flex;flex-direction:column;padding-bottom:12px}main.tap>*{flex-shrink:0}main.tap .b{margin:0 0 8px}
 main.tap #tapzone{flex:1;width:100%;height:auto;min-height:160px;margin:4px 0 0;border-radius:32px;font-size:48px}#tapzone small{font-size:20px}#tapzone:active{transform:scale(.98)}
+.trow{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:12px;border:0;border-radius:20px;background:#F4F5F9;color:#0B1021;text-align:left;font-size:16px}.trow span{flex:1}
+.lg{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800}
+.head{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:22px}.card.big svg{height:200px}
+#qty{width:120px;padding:8px;border-radius:12px;border:1px solid #0B102166;font:inherit;font-size:18px;text-align:right}
+.b[data-a=ok],.b[data-a=fb]{background:#FF6B57;color:#0B1021;border:0}.b[data-a=ok]:disabled,.b[data-a=fb]:disabled{background:#0B102112;color:#475569}
+#bname{width:100%;padding:12px;border-radius:12px;border:1px solid #0B102166;font:inherit;font-size:18px}
+.b[data-a="z:collect"],.b[data-a="z:create"]{background:#FF6B57;color:#0B1021;border:0}.b[data-a="z:collect"]:disabled,.b[data-a="z:create"]:disabled{background:#0B102112;color:#475569}.r .b{margin:0}.r{align-items:center}
+.trow.big{padding:20px;min-height:88px}.trow:disabled{opacity:.55}.trow .lg{background:#0E7C86}
+.name{margin:12px 0;padding:14px;border:2px solid #0B1021;border-radius:40px;text-align:center;font-size:22px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.tile{min-height:120px;display:flex;flex-direction:column;justify-content:space-between}.tile b{font-size:24px}.tile .b{margin:0}
 </style></head><body>
 <div id="splash"><button id="logo" aria-label="Tap to start"><svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6B57"/><stop offset="1" stop-color="#FF9E44"/></linearGradient></defs><g fill="url(#lg)"><rect x="12" y="38" width="11" height="14" rx="3"/><rect x="27" y="28" width="11" height="24" rx="3"/><rect x="42" y="18" width="11" height="34" rx="3"/><circle cx="19" cy="21" r="8"/></g></svg></button><h1>Tap Tycoon</h1><p>Tap to start</p><small style="position:absolute;bottom:30px">made by Ray</small></div><div id="ad"></div><header><div id="cash"></div><small id="info"></small></header><main id="m"></main><div id="mini"></div><nav id="nav"></nav>
 <script>
-var CH=[['Auto',['Bosch','Tata Motors','Toyota','BMW','Ferrari']],['Tech',['Intel','Sony','Samsung','Microsoft','Apple']],['Consumer',['Amul','Nestlé','Coca-Cola','McDonald’s','Amazon']],['Energy & Finance',['Shell','Reliance','Tesla','HDFC Bank','JPMorgan']]];
+var CH=[['Auto',['Voltcraft','Rivet Motors','Koyora Motors','Bavron','Scarlet GT']],['Tech',['Nanoforge','Echora','Galvix','Softharbor','Lumora']],['Consumer',['Dairy Dawn','Pantry Peak','Fizzwell','Burger Bluff','Parcel Planet']],['Energy & Finance',['Petrogrove','Sunspoke','Voltara','Coinvale Bank','Summit Capital']]];
 var COST=[500,8e3,15e4,3e6,8e7],INC=[5,70,1100,19000,4e5],C=[];
 CH.forEach(function(c,g){c[1].forEach(function(n,t){C.push({n:n,g:g,t:t,cost:COST[t]*(1+g*.25),inc:INC[t]*(1+g*.2),px:[20,120,700,4000,22000][t]*(1+g*.2)})})});
-var CARS=[['Maruti Suzuki','Swift',8e3],['Tata','Nexon',12e3],['Mahindra','Thar',18e3],['Toyota','Fortuner',45e3],['Ford','Mustang',6e4],['BMW','M4',9e4],['Mercedes-Benz','G-Class',18e4],['Porsche','911',23e4],['Lamborghini','Huracán',3e5],['Ferrari','SF90',6e5],['Rolls-Royce','Phantom',9e5],['Bugatti','Chiron',35e5]];
+var T=C.slice(),EX='Aster Foods,Blue Kite Air,Cedar Cement,Delta Orchard,Ember Steel,Fable Studios,Glacier Labs,Harbor Lines,Indigo Textiles,Juniper Health,Kestrel Drones,Lotus Hotels,Meridian Rail,Nimbus Cloud,Onyx Mining,Pebble Toys,Quartz Optics,Raven Security,Saffron Spice Co,Tidal Power,Umber Paints,Vista Homes,Willow Paper,Xenon Lighting,Yarrow Pharma,Zephyr Wind,Coral Shipping,Maple Dairy,Orbit Telecom,Sable Leather,Tulip Cosmetics'.split(',');
+EX.forEach(function(n,j){T.push({n:n,g:j%4,px:15+(j*j*37+j*91)%4800})});
+var sel=-1,form='',qty=1,lock=0;
+var CARS=[['Pico','Dart',8e3],['Rivet','Ridge',12e3],['Terra','Boulder',18e3],['Koyora','Summit',45e3],['Harrow','Blaze',6e4],['Bavron','R4',9e4],['Aurex','Block',18e4],['Velton','Apex',23e4],['Zentari','Storm',3e5],['Scarlet','Comet',6e5],['Regalis','Marquis',9e5],['Orvane','Nova',35e5]];
 var RANKS=[[0,'Beginner'],[1e3,'Thousandaire'],[1e5,'Lakhpati'],[1e6,'Millionaire'],[1e7,'Crorepati'],[1e9,'Billionaire'],[1e12,'Trillionaire']];
 function z(){return C.map(function(){return 0})}
 var S={cash:0,tap:1,lv:z(),spent:z(),sh:z(),paid:z(),car:[],due:0,bill:0,late:false,clock:0,led:{},log:[],t:Date.now(),
@@ -42,10 +55,10 @@ function f(n){var u=['','K','M','B','T','Qa'],i=0;while(Math.abs(n)>=1000&&i<5){
 function syn(g){var n=C.filter(function(c,i){return c.g==g&&S.lv[i]}).length;return n==5?2:1+Math.max(0,n-1)*.1}
 function inc(i){return C[i].inc*S.lv[i]*S.m[i]*syn(C[i].g)*(S.late?.5:1)}
 function val(i){return S.spent[i]*S.m[i]}
-function price(i){return C[i].px*S.m[i]}
+function price(i){return T[i].px*S.m[i]}
 function up(i){return Math.round(C[i].cost*Math.pow(1.6,S.lv[i]))}
-function assets(){var a=0;C.forEach(function(c,i){a+=val(i)});S.car.forEach(function(i){a+=CARS[i][2]});return a}
-function worth(){var w=S.cash+assets();C.forEach(function(c,i){w+=S.sh[i]*price(i)});return w-S.bill}
+function assets(){var a=0;C.forEach(function(c,i){a+=val(i)});S.car.forEach(function(i){a+=CARS[i][2]});S.biz.list.forEach(function(c){a+=value(c)});return a}
+function worth(){var w=S.cash+assets();T.forEach(function(c,i){w+=S.sh[i]*price(i)});return w-S.bill}
 function rec(src,n){S.led[src]=(S.led[src]||0)+n}
 function note(t,n){S.log.unshift([t,n]);S.log.length=Math.min(S.log.length,30)}
 function earn(src,n){if(Date.now()<(S.boost||0))n*=2;S.cash+=n;rec(src,n);S.due+=n*.1}
@@ -54,19 +67,71 @@ function line(h){var lo=Math.min.apply(0,h),r=Math.max.apply(0,h)-lo||1;return '
 function pct(i){var h=S.h[i],p=(h[h.length-1]/h[h.length-2]-1)*100;return (p<0?'▼ ':'▲ ')+Math.abs(p).toFixed(1)+'%'}
 function row(a,b){return '<div class="r"><span>'+a+'</span><b>'+b+'</b></div>'}
 var chip=-1;function chips(){return '<div id="chips">'+['All'].concat(CH.map(function(c){return c[0]})).map(function(n,j){return '<button class="b'+(chip==j-1?' sel':'')+'" data-a="ch'+(j-1)+'">'+n+'</button>'}).join('')+'</div>'}
-function view(){var h='',w=worth(),r=0,total=0;RANKS.forEach(function(x,i){if(w>=x[0])r=i});C.forEach(function(c,i){total+=inc(i)});
-$('cash').textContent=tab;var bl=Math.ceil(((S.boost||0)-Date.now())/1000);$('mini').style.display=tab=='Tapping'?'none':'';$('mini').innerHTML='<div><b>'+f(S.cash)+'</b><br><small>'+f(total)+' per second</small></div>'+btn(bl>0?'2× · '+bl+'s':'▶ 2× boost','ad',bl>0);$('info').textContent=RANKS[r][1]+' | Net worth '+f(w)+' | '+f(total)+'/sec'+(S.late?' | TAX OVERDUE':'');
+function total_shares(i){return (5+i*7%46)*1e6}
+function logo(i){return '<i class="lg" style="background:hsl('+(i*47%360)+',55%,38%)">'+T[i].n.split(' ').map(function(w){return w[0]}).join('').slice(0,2)+'</i>'}
+function maxq(){return form=='sell'?S.sh[sel]:Math.max(0,Math.min(total_shares(sel)-S.sh[sel],Math.floor(S.cash/(lock*1.3))))}
+function valid(){return qty>=1&&qty<=maxq()}
+function summary(){var v=qty*lock;if(form=='buy')return row('Value of shares',f(v))+row('Tax 30%',f(v*.3))+row('You pay',f(v*1.3));var g=Math.max(0,v-S.paid[sel]*qty/(S.sh[sel]||1));return row('Value of shares',f(v))+row('Tax 15% on profit (next bill)',f(g*.15))+row('You receive',f(v))}
+function refresh(){$('sum').innerHTML=summary();var o=document.querySelector('[data-a=ok]');if(o)o.disabled=!valid()}
+var EMP=[['Intern',500,1200,200],['Specialist',5000,9000,1500],['Manager',40000,60000,10000]],DEP=[['Marketing',1,2000,'+10% income'],['Finance',1,3000,'-8% salaries'],['Technology',2,8000,'+8% staff output'],['Production',3,20000,'+12% income'],['HR',4,50000,'+2 staff places']],IND=['Tech','Food','Auto','Retail','Energy'],LOGO=['🚀','🍔','🚗','🛍️','⚡','🏢'];
+var draft={name:'',logo:0,ind:0},making=false,openC=false;
+function cur(){return S.biz.list[S.biz.cur]}
+function lvl(c){return Math.floor(Math.sqrt(c.xp/100))+1}
+function cap(c){return 5+c.office*3+c.dep[4]*2}
+function gross(c){var g=0;c.emp.forEach(function(e){g+=EMP[e.t][2]*(1+(e.l-1)*.25)});return g*(1+c.dep[2]*.08)*(1+c.dep[0]*.1+c.dep[3]*.12)*(1+c.prod*.1)*(1+c.brand*.15)}
+function wages(c){var w=0;c.emp.forEach(function(e){w+=EMP[e.t][3]*(1+(e.l-1)*.15)});return w*Math.max(.4,1-c.dep[1]*.08)}
+function net(c){return Math.max(0,gross(c)-wages(c))}
+function value(c){return c.spent+c.treasury+net(c)*5}
+function grow(c,sec){var x=S.boost>Date.now()?2:1,g=gross(c)*sec/3600*x,w=Math.min(g,wages(c)*sec/3600);c.treasury+=g-w;c.tax=(c.tax||0)+(g-w)*.1;c.earned+=g;c.costs+=w}
+function slotCost(){return 1e4*Math.pow(2,S.biz.slots-1)}
+function xp(c,n){var a=lvl(c);c.xp+=n;for(var l=a+1;l<=lvl(c);l++){S.cash+=l*1000;rec('Level rewards',l*1000);note(c.name+' reached level '+l,l*1000)}}
+function spend(c,cost,what){if(!(S.cash>=cost))return false;S.cash-=cost;note(what,-cost);if(c){c.spent+=cost;xp(c,Math.floor(Math.sqrt(cost)))}return true}
+function biz(a){var B=S.biz,c=cur(),p=a.split('.'),k=p[0],i=+p[1];
+if(k=='new')making=true;
+if(k=='cancel')making=false;
+if(k=='back')openC=false;
+if(k=='tax'&&c){var t=Math.min(c.tax||0,Math.floor(S.cash));S.cash-=t;c.tax-=t;c.taxPaid=(c.taxPaid||0)+t;rec('tax',-t);note('Tax paid by '+c.name,-t)}
+if(k=='logo')draft.logo=i;
+if(k=='ind')draft.ind=i;
+if(k=='create'){var n=draft.name.replace(/[<>&"']/g,'').trim().slice(0,24);if(!n||B.list.length>=B.slots||!spend(null,1000,'Registered '+n))return;B.list.push({id:'C'+Date.now(),name:n,logo:draft.logo,ind:draft.ind,xp:0,emp:[],dep:[0,0,0,0,0],office:0,prod:0,brand:0,treasury:0,earned:0,costs:0,spent:1000});B.cur=B.list.length-1;making=false;openC=true;draft.name=''}
+if(k=='slot'&&spend(null,slotCost(),'Company slot '+(B.slots+1)))B.slots++;
+if(k=='pick'){B.cur=i;making=false;openC=true}
+if(!c)return;
+if(k=='hire'&&c.emp.length<cap(c)&&spend(c,EMP[i][1],'Hired '+EMP[i][0]))c.emp.push({t:i,l:1});
+if(k=='train'){var e=c.emp[i];if(e&&spend(c,EMP[e.t][1]*e.l,'Trained '+EMP[e.t][0]))e.l++}
+if(k=='dep'&&lvl(c)>=DEP[i][1]&&spend(c,Math.round(DEP[i][2]*Math.pow(1.8,c.dep[i])),DEP[i][0]+' upgrade'))c.dep[i]++;
+if(k=='up'){var key=p[1];if(spend(c,upCost(c,key),'Company upgrade'))c[key]++}
+if(k=='collect'){var m=Math.floor(c.treasury);if(m<1)return;c.treasury-=m;var cut=Math.min(c.tax||0,m);c.tax=(c.tax||0)-cut;c.taxPaid=(c.taxPaid||0)+cut;rec('tax',-cut);S.cash+=m-cut;rec(c.name,m);note('Collected from '+c.name,m);xp(c,Math.floor(Math.sqrt(m)/2))}}
+function upCost(c,key){return Math.round({office:3000,prod:5000,brand:10000}[key]*Math.pow(2,c[key]))}
+function zb(l,a,off){return btn(l,'z:'+a,off)}
+function tile(t,v,x){return '<div class="card tile"><small>'+t+'</small><b>'+v+'</b>'+(x||'')+'</div>'}
+function bizView(){var B=S.biz,c=cur(),h='';
+if(!making&&(!openC||!c)){for(var j=0;j<B.slots;j++){var x=B.list[j];h+=x?'<button class="trow big" data-a="z:pick.'+j+'"><i class="lg">'+LOGO[x.logo]+'</i><span><b>'+x.name+'</b><br><small>Level '+lvl(x)+' · '+f(value(x))+'</small></span><b>›</b></button>':'<button class="trow big" data-a="z:new"><i class="lg">+</i><span><b>Slot '+(j+1)+' · empty</b><br><small>Create a company · fee $1,000</small></span></button>'}
+return h+'<button class="trow big" data-a="z:slot"'+(S.cash<slotCost()?' disabled':'')+'><i class="lg">🔒</i><span><b>Slot '+(B.slots+1)+'</b><br><small>Cost '+f(slotCost())+'</small></span></button>'}
+if(making)return h+'<div class="card"><h3>Create company</h3><input id="bname" maxlength="24" placeholder="Company name" value="'+draft.name+'"><p>'+LOGO.map(function(l,i){return zb((draft.logo==i?'✓ ':'')+l,'logo.'+i)}).join('')+'</p><p>'+IND.map(function(n,i){return zb((draft.ind==i?'✓ ':'')+n,'ind.'+i)}).join('')+'</p></div>'+zb('Create · fee $1,000','create',S.cash<1000)+zb('Cancel','cancel');
+var L=lvl(c),lo=(L-1)*(L-1)*100,hi=L*L*100,pl=c.earned-c.costs-c.spent-(c.taxPaid||0),tax=Math.floor(c.tax||0);
+h=zb('‹ Companies','back')+'<div class="name">'+LOGO[c.logo]+' '+c.name+'</div><div class="grid">'+tile('Company valuation',f(value(c)))+tile('Tax to pay',f(tax),zb('Pay','tax',tax<1||S.cash<1))+tile('No. of employees',c.emp.length+' / '+cap(c))+tile(pl<0?'Loss':'Profit',f(Math.abs(pl)))+'</div>';
+h+='<div class="card gap"><small>'+IND[c.ind]+' · Level '+L+' · XP '+c.xp+' / '+hi+'</small><div style="height:8px;border-radius:4px;background:#0B10211f"><div style="height:8px;border-radius:4px;background:#0E7C86;width:'+(c.xp-lo)/(hi-lo)*100+'%"></div></div>'+row('Income per hour',f(net(c)))+row('Salaries per hour',f(wages(c)))+row('Total earnings',f(c.earned))+row('Total expenses',f(c.costs+c.spent+(c.taxPaid||0)))+row('Uncollected profit',f(c.treasury))+zb('Collect profits','collect',c.treasury<1)+'<br><small>Unpaid tax is taken from what you collect.</small></div><h3>Employees</h3>';
+h+=EMP.map(function(e,i){return zb('Hire '+e[0]+' '+f(e[1]),'hire.'+i,S.cash<e[1]||c.emp.length>=cap(c))}).join('')+c.emp.map(function(e,i){var p=EMP[e.t][1]*e.l;return row(EMP[e.t][0]+' · level '+e.l,zb('Train '+f(p),'train.'+i,S.cash<p))}).join('')+'<h3>Departments</h3>';
+h+=DEP.map(function(d,i){var p=Math.round(d[2]*Math.pow(1.8,c.dep[i])),lock=L<d[1];return row(d[0]+' · '+c.dep[i]+'<br><small>'+d[3]+' per level</small>',zb(lock?'Level '+d[1]:f(p),'dep.'+i,lock||S.cash<p))}).join('')+'<h3>Upgrades</h3>';
+h+=[['office','Office: +3 places',1],['prod','Productivity: +10%',1],['brand','Earning power: +15%',3]].map(function(u){var p=upCost(c,u[0]),lock=L<u[2];return row(u[1]+' · '+c[u[0]],zb(lock?'Level '+u[2]:f(p),'up.'+u[0],lock||S.cash<p))}).join('')+'<h3>Achievements</h3>';
+return h+[['First hire',c.emp.length>0],['Team of 5',c.emp.length>=5],['All departments',c.dep.every(function(d){return d})],['Earned $1M',c.earned>=1e6],['Level 5',L>=5]].map(function(a){return row(a[0],a[1]?'✓':'🔒')}).join('')}
+function view(){var h='',w=worth(),r=0,total=0;RANKS.forEach(function(x,i){if(w>=x[0])r=i});S.biz.list.forEach(function(c){total+=net(c)/3600});
+$('cash').textContent=tab=='Companies'?'Company':tab;var bl=Math.ceil(((S.boost||0)-Date.now())/1000);$('mini').style.display=tab=='Tapping'||(tab=='Trade'&&sel>=0)||tab=='Companies'?'none':'';$('mini').innerHTML='<div><b>'+f(S.cash)+'</b><br><small>'+f(total)+' per second</small></div>'+btn(bl>0?'2× · '+bl+'s':'▶ 2× boost','ad',bl>0);$('info').textContent=RANKS[r][1]+' | Net worth '+f(w)+' | '+f(total)+'/sec'+(S.late?' | TAX OVERDUE':'');
 if(tab=='Tapping'){var tc=Math.round(25*Math.pow(2.2,Math.log(S.tap)/Math.LN2)),left=Math.ceil(((S.boost||0)-Date.now())/1000);
 var G=['#4a5568,#1a202c','#2f855a,#123524','#2b6cb0,#14213d','#6b46c1,#2d1b55','#c05621,#5a1e0a','#b7791f,#4a3000','#111111,#8a6d1d'];
-h='<div class="bank" style="background:linear-gradient(135deg,'+G[r]+')"><div>Bank of Tapping · '+RANKS[r][1]+' card</div><b>'+f(S.cash)+'</b><div class="no">'+S.card+'</div></div>'+btn(left>0?'Double earnings: '+left+'s':'▶ Watch ad: 2× earnings for 60s','ad',left>0)+btn('Double tap power '+f(tc),'up'+tc,S.cash<tc)+'<button id="tapzone"><span>$</button>';
+h='<div class="bank" style="background:linear-gradient(135deg,'+G[r]+')"><div>Bank of Tapping · '+RANKS[r][1]+' card</div><b>'+f(S.cash)+'</b><div class="no">'+S.card+'</div></div>'+btn(left>0?'Double earnings: '+left+'s':'▶ Test ad: 2× earnings for 60s','ad',left>0)+btn('Double tap power '+f(tc),'up'+tc,S.cash<tc)+'<button id="tapzone"><span>$</button>';
 h=h.replace('<span>$</button>','TAP<br><small>+'+f(S.tap*(left>0?2:1))+'</small></button>')}
-if(tab=='Companies')h=chips()+C.map(function(c,i){if(chip>=0&&c.g!=chip)return '';var lock=c.t&&!S.lv[i-1];return (c.t?'<div class="link"></div>':'<h3>'+CH[c.g][0]+' empire · bonus ×'+syn(c.g).toFixed(1)+'</h3>')+'<div class="card"><b>'+(lock?'🔒 ':'🏢 ')+c.n+'</b>'+(S.lv[i]?' · level '+S.lv[i]:'')+'<br><small>'+(lock?'Buy '+C[i-1].n+' first':S.lv[i]?'Value '+f(val(i))+' · '+f(inc(i))+'/sec · '+pct(i):'Earns about '+f(c.inc)+'/sec')+'</small>'+(S.lv[i]?line(S.h[i]):'')+(lock?'':'<br>'+btn((S.lv[i]?'Expand ':'Acquire ')+f(up(i)),'co'+i,S.cash<up(i)))+'</div>'}).join('');
-if(tab=='Trade')h=chips()+C.map(function(c,i){if(chip>=0&&c.g!=chip)return '';var g=S.sh[i]*price(i)-S.paid[i];return '<div class="card gap"><b>'+c.n+'</b> '+f(price(i))+' <small>'+pct(i)+'</small>'+line(S.h[i])+'<small>Own '+S.sh[i]+(S.sh[i]?' · '+(g<0?'loss ':'profit ')+f(Math.abs(g)):'')+'</small><br>'+btn('Buy 1','bu'+i,S.cash<price(i))+btn('Buy max','bm'+i,S.cash<price(i))+btn('Sell all','se'+i,!S.sh[i])+'</div>'}).join('');
+if(tab=='Companies')h=bizView();
+if(tab=='Trade'){if(sel<0)h=chips()+T.map(function(c,i){if(chip>=0&&c.g!=chip)return '';return '<button class="trow" data-a="to'+i+'">'+logo(i)+'<span><b>'+c.n+'</b><br><small>'+(S.sh[i]?'You own '+S.sh[i]:pct(i))+'</small></span><b>'+f(price(i))+'</b></button>'}).join('');
+else{var top='<button class="b" data-a="bk">‹ Back</button><div class="head">'+logo(sel)+'<b>'+T[sel].n+'</b></div>';
+if(!form)h=top+'<div class="card big"><b>'+f(price(sel))+'</b> <small>'+pct(sel)+'</small>'+line(S.h[sel])+'</div>'+row('Company capital',f(price(sel)*total_shares(sel)))+row('Total shares',(total_shares(sel)/1e6)+'M')+row('You own',S.sh[sel])+btn('Buy','fb',S.cash<price(sel)*1.3)+btn('Sell','fs',!S.sh[sel]);
+else h=top+'<div class="card"><h3>'+(form=='buy'?'Buy':'Sell')+' shares</h3>'+row('Company',T[sel].n)+row('No. of shares','<input id="qty" type="number" inputmode="numeric" min="1" value="'+qty+'">')+btn('+1','qa1')+btn('+10','qa10')+btn('Max','qm')+row('Share price',f(lock))+'<div id="sum">'+summary()+'</div></div>'+btn('Confirm','ok',!valid())+btn('Reject','no')}}
 if(tab=='Collection')h='<h3>Collection '+S.car.length+'/'+CARS.length+'</h3>'+CARS.map(function(c,i){var own=S.car.indexOf(i)>=0;return '<div class="card gap"><b>'+(own?'🏎️ ':'🔒 ')+c[0]+' '+c[1]+'</b><br>'+btn(own?'Owned':f(c[2]),'ca'+i,own||S.cash<c[2])+'</div>'}).join('');
 if(tab=='Records')h='<h3>Tax office</h3><div class="card">'+row('Bill to pay now',f(S.bill))+row('Building up for next bill',f(S.due))+row('Next bill in',(180-Math.floor(S.clock))+' sec')+row('Total tax paid',f(S.led.tax?-S.led.tax:0))+(S.late?'<p class="red">Overdue: company income is halved until you pay.</p>':'')+btn('Pay tax','pay',!S.bill||S.cash<1)+'</div><p><small>10% on tap and company income, 15% on stock profit, and 0.5% on companies and cars with each bill. A bill left unpaid gets a 10% penalty.</small></p>';
-if(tab=='Records'){h+='<h3>Where your money came from</h3>';Object.keys(S.led).forEach(function(k){h+=row(k=='tax'?'Tax paid':k,f(S.led[k]))});h+='<h3>Recent activity</h3>'+S.log.map(function(l){return row(l[0],f(l[1]))}).join('')}
+if(tab=='Records'){h+='<h3>Where your money came from</h3>';Object.keys(S.led).forEach(function(k){h+=row(k=='tax'?'Tax paid':k,f(S.led[k]))});h+='<h3>Recent activity</h3>'+S.log.map(function(l){return row(l[0],f(l[1]))}).join('');h+='<h3>About and privacy</h3><div class="card"><p>Tap Tycoon is a game. All money, companies, cars and shares are made up, have no real value and cannot be withdrawn. No betting or prizes.</p><p>Your progress is saved only on this device. The app collects and shares no personal data, and has no real ads. Uninstalling it erases your progress.</p><p><small>Manrope font: SIL Open Font License 1.1.</small></p></div>'}
 document.querySelector('header').style.display=tab=='Tapping'?'none':'';var m=$('m'),y=m.scrollTop;m.className=tab=='Tapping'?'tap':'';m.innerHTML=h;m.scrollTop=y}
-function act(a){var k=a.slice(0,2),i=+a.slice(2),p,n;
+function act(a){if(a.slice(0,2)=='z:'){biz(a.slice(2));save();view();if(/pick|back|new|create/.test(a))$('m').scrollTop=0;return}var k=a.slice(0,2),i=+a.slice(2),p,n;
 if(a=='tap'){earn('Tapping',S.tap);var c=document.querySelector('.bank b');if(c)c.textContent=f(S.cash);return}
 if(a=='ad'){var t=5,o=$('ad');o.style.display='flex';(function go(){if(!t){o.style.display='none';S.boost=Date.now()+60000;save();view();return}o.innerHTML='<h2>Test ad</h2><p>Reward in '+t+' seconds</p>';t--;setTimeout(go,1000)})();return}
 if(k=='up'&&S.cash>=i){S.cash-=i;S.tap*=2;note('Tap upgrade',-i)}
@@ -75,8 +140,17 @@ if(k=='bu'||k=='bm'){p=price(i);n=k=='bu'?1:Math.floor(S.cash/p);if(n&&S.cash>=n
 if(k=='se'){p=S.sh[i]*price(i);var g=p-S.paid[i];S.cash+=p;rec('Stock profit/loss',g);if(g>0)S.due+=g*.15;note('Sold '+C[i].n+' shares',p);S.sh[i]=0;S.paid[i]=0}
 if(k=='ca'&&S.cash>=CARS[i][2]&&S.car.indexOf(i)<0){S.cash-=CARS[i][2];S.car.push(i);note('Bought '+CARS[i][1],-CARS[i][2])}
 if(k=='ch')chip=i;
+if(k=='to'){sel=i;form=''}
+if(a=='bk'){if(form)form='';else sel=-1}
+if(a=='fb'||a=='fs'){form=a=='fb'?'buy':'sell';qty=1;lock=price(sel)}
+if(a=='no')form='';
+if(k=='qa'||a=='qm'){qty=a=='qm'?maxq():qty+i;$('qty').value=qty;refresh();return}
+if(a=='ok'){if(!valid())return;var v=qty*lock;
+if(form=='buy'){S.cash-=v*1.3;S.sh[sel]+=qty;S.paid[sel]+=v;rec('tax',-v*.3);note('Bought '+qty+' '+T[sel].n,-v*1.3)}
+else{var cost=S.paid[sel]*qty/S.sh[sel];S.cash+=v;S.sh[sel]-=qty;S.paid[sel]-=cost;rec('Stock profit/loss',v-cost);if(v>cost)S.due+=(v-cost)*.15;note('Sold '+qty+' '+T[sel].n,v)}
+form=''}
 if(a=='pay'){p=Math.min(S.bill,Math.floor(S.cash));S.cash-=p;S.bill-=p;if(S.bill<1){S.bill=0;S.late=false}rec('tax',-p);note('Tax paid',-p)}
-save();view()}
+save();view();if(k=='to'||a=='fb'||a=='fs')$('m').scrollTop=0}
 function save(){S.t=Date.now();try{localStorage.tt2=JSON.stringify(S)}catch(e){}}
 function nav(){var I={Trade:'<path class="zig" d="M2 9l5 11 5-8 4 6 6-14m-5 0h5v5"/>',Companies:'<path class="bd bd1" d="M2 22V10h6v12"/><path class="bd" d="M9 22V4h6v18"/><path class="bd bd3" d="M16 22V12h6v10"/>',Tapping:'<circle cx="12" cy="12" r="10"/><path d="M15 9c-1-2-6-2-6 0s6 2 6 5-5 3-6 1M12 5v14"/>',Collection:'<path d="M3 12h18v9H3zM10 12v3h4v-3"/><path class="lid" d="M3 12V9q0-4 4-4h10q4 0 4 4v3z"/>',Records:'<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>'};
 var n=$('nav'),k=Object.keys(I);
@@ -92,14 +166,18 @@ if(q<1)raf=requestAnimationFrame(step)}
 raf=requestAnimationFrame(step)}
 var touching=false;['touchstart','touchend','touchcancel'].forEach(function(e){addEventListener(e,function(){touching=e=='touchstart'})});
 document.addEventListener('pointerdown',function(e){if(e.target.id=='tapzone')act('tap')});
-document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=b.dataset.t;nav();view();$('m').scrollTop=0}else if(b.id=='logo')$('splash').style.display='none';else if(b.dataset.a)act(b.dataset.a)});
-function pay(sec){C.forEach(function(c,i){if(S.lv[i])earn(c.n,inc(i)*sec)})}
+document.addEventListener('input',function(e){if(e.target.id=='bname'){draft.name=e.target.value}else if(e.target.id=='qty'){qty=Math.floor(+e.target.value)||0;refresh()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=b.dataset.t;sel=-1;form='';openC=false;making=false;nav();view();$('m').scrollTop=0}else if(b.id=='logo')$('splash').style.display='none';else if(b.dataset.a)act(b.dataset.a)});
+function pay(sec){S.biz.list.forEach(function(c){grow(c,sec)});C.forEach(function(c,i){if(S.lv[i])earn(c.n,inc(i)*sec)})}
+while(S.sh.length<T.length){S.sh.push(0);S.paid.push(0);S.m.push(1);S.h.push([1,1])}
+if(!S.biz){var back=0;S.spent.forEach(function(v){back+=v});S.cash+=back;S.lv=z();S.spent=z();S.biz={slots:1,list:[],cur:0};if(back)note('Refund for old companies',back)}
 var away=Math.min(28800,Math.max(0,(Date.now()-S.t)/1000));if(away>2)pay(away);
 var last=Date.now(),tick=0;
 setInterval(function(){var now=Date.now(),d=Math.min(28800,(now-last)/1000);last=now;pay(d);S.clock+=Math.min(d,1);
 if(S.clock>=180){S.clock=0;if(S.bill){S.bill*=1.1;S.late=true}S.bill+=S.due+assets()*.005;S.due=0}
-if(++tick%2==0)C.forEach(function(c,i){var m=S.m[i]*(1+(Math.random()-.5)*.1+(1-S.m[i])*.02);S.m[i]=Math.max(.4,Math.min(2.5,m));S.h[i].push(S.m[i]);if(S.h[i].length>30)S.h[i].shift()});
-if(!touching)view();save()},1000);
-if(!S.card)S.card='4'+String(Math.random()).slice(2,17).replace(/(.{3})(.{4})(.{4})(.{4})/,'$1 $2 $3 $4');
+if(++tick%2==0)T.forEach(function(c,i){var m=S.m[i]*(1+(Math.random()-.5)*.1+(1-S.m[i])*.02);S.m[i]=Math.max(.4,Math.min(2.5,m));S.h[i].push(S.m[i]);if(S.h[i].length>30)S.h[i].shift()});
+if(!touching&&!(tab=='Trade'&&form)&&!(tab=='Companies'&&making))view();save()},1000);
+if(!S.clean){var L={};Object.keys(S.led).forEach(function(k){var n=['Tapping','Stock profit/loss','tax'].indexOf(k)>=0?k:'Companies (earlier)';L[n]=(L[n]||0)+S.led[k]});S.led=L;S.log=[];S.clean=1;S.card=''}
+if(!S.card)S.card='GAME ID TT-'+String(Math.floor(Math.random()*1e6));
 nav();view();window.onpagehide=save;
 </script></body></html>
