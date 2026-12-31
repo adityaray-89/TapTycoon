@@ -10,7 +10,12 @@ public class MainActivity extends Activity {
     w.getSettings().setJavaScriptEnabled(true);
     w.getSettings().setDomStorageEnabled(true);
     w.setWebChromeClient(new WebChromeClient());
-    setContentView(w);
+    android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+    f.setFitsSystemWindows(true);
+    f.setBackgroundColor(0xFFFFFFFF);
+    f.addView(w);
+    setContentView(f);
+    getWindow().getDecorView().setSystemUiVisibility(0x2000 | 0x10);
     w.loadUrl("file:///android_asset/index.html");
   }
   protected void onPause() { super.onPause(); w.onPause(); }
